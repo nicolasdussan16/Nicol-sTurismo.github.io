@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nicolás Turismo">
+  <circle cx="32" cy="32" r="30" fill="#0f2a3d"/>
+  <circle cx="40" cy="22" r="8" fill="#f2b134"/>
+  <path d="M6 44 L22 26 L31 36 L41 28 L58 44 Z" fill="#d9822b"/>
+  <path d="M6 44 L22 26 L31 36 L41 28 L58 44 Z" fill="none"/>
+  <path d="M6 47 C14 43 20 51 28 47 S42 43 50 47 S58 49 58 49 L58 52 C48 56 16 56 6 52 Z" fill="#2aa3b0"/>
+</svg>

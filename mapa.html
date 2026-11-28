@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa interactivo | Nicolás Turismo</title>
+<meta name="description" content="Mapa general de los principales atractivos de Neiva y el Huila, con rutas y tu ubicación.">
+<meta property="og:title" content="Mapa interactivo | Nicolás Turismo">
+<meta property="og:description" content="Mapa general de los principales atractivos de Neiva y el Huila, con rutas y tu ubicación.">
+<meta property="og:image" content="img/portada-tatacoa.jpg">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>try{if(localStorage.getItem("nt_lang")==="en"){document.documentElement.setAttribute("data-lang","en");document.documentElement.lang="en";}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-title_es="Mapa interactivo | Nicolás Turismo" data-title_en="Interactive map | Nicolás Turismo">
+<a class="skip-link" href="#contenido"><span class="lang-es">Saltar al contenido</span><span class="lang-en">Skip to content</span></a>
+<span id="inicio-pagina"></span>
+<nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Nicolás Turismo">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><img src="img/logo.svg" alt="" width="38" height="38"><span>Nicolás Turismo<small>Neiva · Huila</small></span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú" data-es-aria-label="Abrir menú" data-en-aria-label="Open menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html"><span class="lang-es">Inicio</span><span class="lang-en">Home</span></a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="index.html#destinos" role="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="lang-es">Destinos</span><span class="lang-en">Destinations</span></a>
+          <ul class="dropdown-menu"><li><h6 class="dropdown-header"><span class="lang-es">Rutas</span><span class="lang-en">Routes</span></h6></li><li><a class="dropdown-item" href="centro-historico.html"><span class="lang-es">Centro histórico</span><span class="lang-en">Historic center</span></a></li><li><a class="dropdown-item" href="rio-magdalena.html"><span class="lang-es">Río Magdalena y Malecón</span><span class="lang-en">Magdalena River and Waterfront</span></a></li><li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header"><span class="lang-es">Cultura</span><span class="lang-en">Culture</span></h6></li><li><a class="dropdown-item" href="festival-bambuco.html"><span class="lang-es">Festival del Bambuco</span><span class="lang-en">Bambuco Festival</span></a></li><li><a class="dropdown-item" href="patrimonio-tradiciones.html"><span class="lang-es">Patrimonio y tradiciones</span><span class="lang-en">Heritage and traditions</span></a></li><li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header"><span class="lang-es">Gastronomía</span><span class="lang-en">Food</span></h6></li><li><a class="dropdown-item" href="sabores-huila.html"><span class="lang-es">Sabores del Huila</span><span class="lang-en">Flavors of Huila</span></a></li><li><a class="dropdown-item" href="restaurantes-mercados.html"><span class="lang-es">Restaurantes y mercados</span><span class="lang-en">Restaurants and markets</span></a></li><li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header"><span class="lang-es">Eventos</span><span class="lang-en">Events</span></h6></li><li><a class="dropdown-item" href="san-pedro.html"><span class="lang-es">Fiestas de San Pedro</span><span class="lang-en">San Pedro Festivities</span></a></li><li><a class="dropdown-item" href="agenda-comunitaria.html"><span class="lang-es">Agenda comunitaria</span><span class="lang-en">Community agenda</span></a></li><li><hr class="dropdown-divider"></li><li><h6 class="dropdown-header"><span class="lang-es">Más allá de Neiva</span><span class="lang-en">Beyond Neiva</span></h6></li><li><a class="dropdown-item" href="desierto-tatacoa.html"><span class="lang-es">Desierto de la Tatacoa</span><span class="lang-en">Tatacoa Desert</span></a></li></ul>
+        </li>
+        <li class="nav-item"><a class="nav-link active" href="mapa.html" aria-current="page"><span class="lang-es">Mapa</span><span class="lang-en">Map</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="calendario.html"><span class="lang-es">Agenda</span><span class="lang-en">Agenda</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#galeria"><span class="lang-es">Galería</span><span class="lang-en">Gallery</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="contenido">
+<header class="page-hero" style="--hero-img:url('../img/rio-magdalena.jpg')"><div class="container">
+  <h1><span class="lang-es">Mapa interactivo de Neiva y el Huila</span><span class="lang-en">Interactive map of Neiva and Huila</span></h1>
+  <p class="lead mb-0"><span class="lang-es">Ubica los principales atractivos, consulta cómo llegar y descubre cuáles te quedan más cerca.</span><span class="lang-en">Find the main attractions, get directions and see which ones are closest to you.</span></p>
+</div></header>
+<section class="container py-5">
+  <div class="content-card">
+    <div class="filter-bar justify-content-start" role="group" aria-label="Filtro del mapa" data-es-aria-label="Filtro del mapa" data-en-aria-label="Map filter">
+      <button type="button" class="chip is-active" data-mapcat="todos" aria-pressed="true"><span class="lang-es">Todos</span><span class="lang-en">All</span></button>
+      <button type="button" class="chip" data-mapcat="neiva" aria-pressed="false">Neiva</button>
+      <button type="button" class="chip" data-mapcat="huila" aria-pressed="false"><span class="lang-es">Más allá de Neiva</span><span class="lang-en">Beyond Neiva</span></button>
+      <button type="button" id="fitRoute" class="chip"><i class="bi bi-arrows-fullscreen"></i> <span class="lang-es">Ver todos los puntos</span><span class="lang-en">Show all points</span></button>
+      <button type="button" id="locateMe" class="chip"><i class="bi bi-crosshair"></i> <span class="lang-es">Ver mi ubicación</span><span class="lang-en">Show my location</span></button>
+    </div>
+    <div id="map" class="map-box" role="application" aria-label="Mapa interactivo" data-es-aria-label="Mapa interactivo" data-en-aria-label="Interactive map"></div>
+    <p id="locMsg" class="small text-muted mt-2 mb-0" aria-live="polite"></p>
+  </div>
+  <div class="row g-4 mt-1" id="pointList"></div>
+  <div class="row g-4 mt-1">
+    <div class="col-md-6"><div class="content-card h-100"><h2 class="h5"><span class="lang-es">¿Cómo usar el mapa?</span><span class="lang-en">How to use the map</span></h2>
+      <p class="mb-0"><span class="lang-es">Toca un marcador para ver el nombre y abrir la ficha del lugar. Usa los filtros para ver solo Neiva o el resto del Huila, y “Cómo llegar” para abrir la ruta en Google Maps.</span><span class="lang-en">Tap a marker to see its name and open the place's page. Use the filters to see only Neiva or the rest of Huila, and “Directions” to open the route in Google Maps.</span></p></div></div>
+    <div class="col-md-6"><div class="content-card h-100"><h2 class="h5"><span class="lang-es">Sobre la ubicación</span><span class="lang-en">About locations</span></h2>
+      <p class="mb-0"><span class="lang-es">Los puntos marcados como “aprox.” son ubicaciones aproximadas; verifica la dirección exacta antes de viajar. Tu ubicación solo se usa en tu navegador y no se guarda.</span><span class="lang-en">Points marked “approx.” are approximate locations; check the exact address before you travel. Your location is only used in your browser and is not stored.</span></p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <h5><img src="img/logo.svg" alt="" width="30" height="30" class="me-2">Nicolás Turismo</h5>
+        <p class="mt-3"><span class="lang-es">Una guía digital para descubrir los lugares, la cultura, la gastronomía y los eventos de Neiva y el Huila.</span><span class="lang-en">A digital guide to discover the places, culture, food and events of Neiva and Huila.</span></p>
+        <div class="social-links">
+  <a data-social="facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+  <a data-social="instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+  <a data-social="tiktok" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+  <a data-social="youtube" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+  <a data-social="email" aria-label="Correo"><i class="bi bi-envelope-fill"></i></a>
+</div>
+        <a class="btn-whatsapp mt-3" data-whatsapp><i class="bi bi-whatsapp"></i> <span class="lang-es">Escríbenos por WhatsApp</span><span class="lang-en">Message us on WhatsApp</span></a>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5><span class="lang-es">Explorar</span><span class="lang-en">Explore</span></h5>
+        <div class="footer-links mt-3">
+          <a href="centro-historico.html"><span class="lang-es">Rutas</span><span class="lang-en">Routes</span></a>
+          <a href="festival-bambuco.html"><span class="lang-es">Cultura</span><span class="lang-en">Culture</span></a>
+          <a href="sabores-huila.html"><span class="lang-es">Gastronomía</span><span class="lang-en">Food</span></a>
+          <a href="san-pedro.html"><span class="lang-es">Eventos</span><span class="lang-en">Events</span></a>
+          <a href="desierto-tatacoa.html"><span class="lang-es">Más allá de Neiva</span><span class="lang-en">Beyond Neiva</span></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <h5><span class="lang-es">Información</span><span class="lang-en">Information</span></h5>
+        <div class="footer-links mt-3">
+          <a href="mapa.html"><span class="lang-es">Mapa</span><span class="lang-en">Map</span></a>
+          <a href="calendario.html"><span class="lang-es">Agenda</span><span class="lang-en">Agenda</span></a>
+          <a href="contacto.html"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a>
+          <a href="creditos.html"><span class="lang-es">Créditos y referencias</span><span class="lang-en">Credits and references</span></a>
+          <a href="#inicio-pagina"><span class="lang-es">Volver al inicio de la página</span><span class="lang-en">Back to top of page</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      <span class="lang-es">© 2026 Nicolás Turismo · Proyecto académico UNAD · Aplicaciones Multimedia (213026)</span><span class="lang-en">© 2026 Nicolás Turismo · UNAD academic project · Multimedia Applications (213026)</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" data-whatsapp aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<button type="button" class="back-top" id="backTop" aria-label="Volver arriba" data-es-aria-label="Volver arriba" data-en-aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var POINTS = [{"slug": "centro-historico", "cat": "neiva", "es": "Catedral de la Inmaculada Concepción", "en": "Cathedral of the Immaculate Conception", "lat": 2.92542, "lng": -75.28901, "approx": false}, {"slug": "rio-magdalena", "cat": "neiva", "es": "Monumento a La Gaitana", "en": "La Gaitana monument", "lat": 2.9305, "lng": -75.2775, "approx": false}, {"slug": "rio-magdalena", "cat": "neiva", "es": "Malecón del río Magdalena", "en": "Magdalena River waterfront", "lat": 2.932, "lng": -75.276, "approx": false}, {"slug": "patrimonio-tradiciones", "cat": "neiva", "es": "Zona central de Neiva", "en": "Central Neiva", "lat": 2.9272, "lng": -75.2815, "approx": false}, {"slug": "desierto-tatacoa", "cat": "huila", "es": "Desierto de la Tatacoa", "en": "Tatacoa Desert", "lat": 3.23, "lng": -75.17, "approx": true}, {"slug": null, "cat": "huila", "es": "Parque Arqueológico de San Agustín", "en": "San Agustín Archaeological Park", "lat": 1.8869, "lng": -76.2878, "approx": true}, {"slug": null, "cat": "huila", "es": "Nevado del Huila", "en": "Nevado del Huila", "lat": 2.93, "lng": -76.03, "approx": true}];
+  var L_ = window.L; if (!L_) { document.getElementById("map").innerHTML = '<p class="p-4">' + (document.documentElement.lang === "en" ? "The map could not be loaded. Check your connection." : "No se pudo cargar el mapa. Revisa tu conexión.") + '</p>'; return; }
+  var map = L_.map("map").setView([2.9272, -75.2815], 13);
+  L_.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+  function lang() { return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "es"; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  var layer = L_.layerGroup().addTo(map), me = null, active = "todos";
+  function km(a, b, c, d) { var R = 6371, r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
+    var h = Math.sin(x / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+  function popup(p) {
+    var en = lang() === "en", name = en ? p.en : p.es;
+    var link = p.slug ? '<br><a href="' + p.slug + '.html">' + (en ? "View page" : "Ver ficha") + "</a>" : "";
+    return "<strong>" + esc(name) + "</strong>" + (p.approx ? " <small>(aprox.)</small>" : "") + link +
+      '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + "," + p.lng + '">' + (en ? "Directions" : "Cómo llegar") + "</a>";
+  }
+  function draw() {
+    layer.clearLayers();
+    var list = document.getElementById("pointList"), html = "", en = lang() === "en";
+    POINTS.forEach(function (p) {
+      if (active !== "todos" && p.cat !== active) return;
+      L_.marker([p.lat, p.lng]).addTo(layer).bindPopup(popup(p));
+      var d = me ? " · " + km(me.lat, me.lng, p.lat, p.lng).toFixed(1) + " km" : "";
+      html += '<div class="col-md-6 col-lg-4"><div class="related-card"><i class="bi bi-geo-alt-fill text-warning"></i> ' + esc(en ? p.en : p.es) + (p.approx ? " <small>(aprox.)</small>" : "") + '<small class="d-block fw-normal text-muted">' + d.replace(" · ", "") + "</small></div></div>";
+    });
+    list.innerHTML = html;
+  }
+  function fit() {
+    var pts = POINTS.filter(function (p) { return active === "todos" || p.cat === active; }).map(function (p) { return [p.lat, p.lng]; });
+    if (me) pts.push([me.lat, me.lng]);
+    if (pts.length) map.fitBounds(pts, { padding: [40, 40] });
+  }
+  document.querySelectorAll("[data-mapcat]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      active = b.dataset.mapcat;
+      document.querySelectorAll("[data-mapcat]").forEach(function (x) { x.classList.toggle("is-active", x === b); x.setAttribute("aria-pressed", x === b); });
+      draw(); fit();
+    });
+  });
+  document.getElementById("fitRoute").addEventListener("click", fit);
+  document.getElementById("locateMe").addEventListener("click", function () {
+    var msg = document.getElementById("locMsg"), en = lang() === "en";
+    if (!navigator.geolocation) { msg.textContent = en ? "Your browser does not support geolocation." : "Tu navegador no admite geolocalización."; return; }
+    msg.textContent = en ? "Locating…" : "Buscando tu ubicación…";
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      L_.circleMarker([me.lat, me.lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#177e89", fillOpacity: 1 }).addTo(map).bindPopup(en ? "You are here" : "Estás aquí");
+      msg.textContent = en ? "Distances shown are in a straight line." : "Las distancias mostradas son en línea recta.";
+      draw(); fit();
+    }, function () { msg.textContent = en ? "We could not get your location. Check the browser permission." : "No pudimos obtener tu ubicación. Revisa el permiso del navegador."; }, { timeout: 10000 });
+  });
+  document.addEventListener("nt:lang", draw);
+  draw(); fit();
+});
+</script>
+</body>
+</html>
